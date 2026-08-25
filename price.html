@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>大阪・鍼灸・三宅鍼灸治療院</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrapperouter">
+  <div id="header">
+    <a class="brand" href="index.html">🌿 三宅鍼灸治療院</a>
+    <a class="headphone" href="tel:0667758478">📞 06-6775-8478</a>
+  </div>
+  <div id="topnav">
+    <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contact.html">まずはお電話を..</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="time.html">診療時間</a></li>
+          <li><a href="price.html" class="active">施術料金</a></li>
+          <li><a href="insurance.html">健康保険による施術</a></li>
+          <li><a href="profile.html">院長プロフィール</a></li>
+          <li><a href="gallery1.html">治療の様子</a></li>
+          <li><a href="biene.html">Biene（ビーネ）</a></li>
+    </ul>
+  </div>
+  <div id="main">
+    <div class="content content-full">
+
+      <h2>施術料金</h2>
+      <table class="infotable">
+        <tr><td class="label">初診料</td><td>2,000円</td></tr>
+        <tr><td class="label">一般施術</td><td>部分施術　2,500円<br>全身施術　5,000円</td></tr>
+        <tr><td class="label">特別施術</td><td>6,000円〜（自然療法に基づく施術、材料費含む）</td></tr>
+      </table>
+      <p style="margin-top:18px;">完全予約制です。詳細はお電話にてお気軽にお問い合わせください。</p>
+      <div class="price-wrap">
+        <button style="position:absolute; top:2%; left:34%;"><img src="5-1.jpg" alt="施術の様子1"></button>
+        <button style="position:absolute; top:36%; left:52%;"><img src="5-2.jpg" alt="施術の様子2"></button>
+        <button style="position:absolute; top:4%; left:66%;"><img src="5-3.jpg" alt="施術の様子3"></button>
+        <button style="position:absolute; top:60%; left:6%;"><img src="5-4.jpg" alt="施術の様子4"></button>
+        <button style="position:absolute; top:66%; left:38%;"><img src="5-5.jpg" alt="施術の様子5"></button>
+      </div>
+      <p style="text-align:center; margin-top:20px;"><a class="btn btn-primary" href="tel:0667758478">📞 06-6775-8478</a></p>
+
+    </div>
+  </div>
+</div>
+<div id="footer">
+  <p><a href="http://miyakeshinkyu.blog.fc2.com/" target="_blank" rel="noopener">院長ブログ</a></p>
+  <p>Copyright &copy; 三宅鍼灸治療院・大阪 All Rights Reserved.</p>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+<script>
+  var galleryItems = document.querySelectorAll('.gallery-grid button, .price-wrap button');
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  galleryItems.forEach(function(item){
+    item.addEventListener('click', function(){
+      lightboxImg.src = item.querySelector('img').src;
+      lightbox.classList.add('open');
+    });
+  });
+  var lbClose = document.getElementById('lightboxClose');
+  if (lbClose) lbClose.addEventListener('click', function(){ lightbox.classList.remove('open'); });
+  if (lightbox) lightbox.addEventListener('click', function(e){ if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lightbox) lightbox.classList.remove('open'); });
+
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var galleryButtons = document.querySelectorAll('.gallery-grid button');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.dataset.filter;
+      galleryButtons.forEach(function(item){
+        item.classList.toggle('hide', f !== 'all' && item.dataset.cat !== f);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
